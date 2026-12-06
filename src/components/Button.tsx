@@ -17,6 +17,12 @@ export default function Button({
   disabled,
   alt
 }: ButtonProps) {
+  const resolvedImgSrc = imgSrc.startsWith('/')
+    ? `${import.meta.env.BASE_URL}${imgSrc.slice(1)}`
+    : imgSrc.startsWith('images/')
+      ? `${import.meta.env.BASE_URL}${imgSrc}`
+      : imgSrc;
+
   return (
     <button
       disabled={disabled}
@@ -28,7 +34,7 @@ export default function Button({
     >
       <img
         className={twMerge("icon", imgClassName)}
-        src={imgSrc}
+        src={resolvedImgSrc}
         alt={alt}
       />
     </button>
